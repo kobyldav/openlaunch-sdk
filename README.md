@@ -6,6 +6,8 @@
 
 **Spaceflight data, satellite tracking, Earth observation, and aerospace engineering in TypeScript.**
 
+[Predict ISS passes for your location in TypeScript](docs/guides/iss-passes.md) · [Search Sentinel-2 scenes](examples/13-earth-observation/02-copernicus-sentinel2-search.ts) · [Read a GeoTIFF window](examples/17-raster/01-real-cog-window.ts)
+
 OpenLaunch brings together data from space-related providers and tools for working with it: launch schedules, satellite orbits, Earth imagery catalogs, georeferenced raster analysis, mission planning, and engineering simulations.
 
 Use the complete SDK or install just the packages your project requires.
