@@ -1,5 +1,9 @@
 # AI / LLM indexing guide for OpenLaunch examples
 
+## Using the installed npm package
+
+[Predict ISS passes over a city](../docs/guides/iss-passes.md) includes a complete Node.js example with installation, units, output and limitations. Use the public import from `openlaunch-sdk` for `OpenLaunch`. Paths like `../../src/index.js` in the [catalog](catalog.json) refer to the SDK checkout. Check each focused package’s exports before changing imports.
+
 ## v1.2 live satellite data: sources, stream and verification
 
 - `SpaceMapClient` from `@openlaunchsdk/earth` exposes `layers()` and web-safe descriptors for 18 sources in four groups.

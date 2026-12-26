@@ -1,5 +1,9 @@
 # OpenLaunch SDK examples
 
+[Predict ISS passes with the npm package](../docs/guides/iss-passes.md) · [Search Sentinel-2 scenes](13-earth-observation/02-copernicus-sentinel2-search.ts) · [Read a COG window](17-raster/01-real-cog-window.ts)
+
+The guide works in a new project. The TypeScript files here use repository-relative imports for development.
+
 ## Strict public API inventory and provider replay fixtures
 
 New `examples/20-provider-replay` includes five **offline** assertions for NASA,

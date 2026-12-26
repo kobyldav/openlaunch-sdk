@@ -3,17 +3,22 @@
 > Open-source TypeScript space-computation SDK for generic multistage 3DOF launch simulations, SGP4/SDP4 satellite tracking, space-traffic geometry, Earth observation, geospatial intelligence, weather, mission analysis and spacecraft engineering.
 
 ## Start here
+
+- [Predict ISS passes in TypeScript using npm](https://github.com/kobyldav/openlaunch-sdk/blob/main/docs/guides/iss-passes.md) — observer coordinates, UTC output and visibility limits
 - README.md — package overview and API guide
 - examples/README.md — categorized cookbook with self-contained examples
 - examples/catalog.json — machine-readable example metadata
 - examples/AI_INDEX.md — AI-oriented usage rules, units and modeling assumptions
 - docs/EXPORTS.md — public export inventory
-- docs/ARCHITECTURE.md — SDK architecture\n- docs/MONOREPO_V1_1.md — modular npm workspace ownership, builds, dependency graph and install guide
+- docs/ARCHITECTURE.md — SDK architecture
+- docs/MONOREPO_V1_1.md — modular npm workspace ownership, builds, dependency graph and install guide
 - docs/PROVIDERS.md — LL2, NASA and CelesTrak provider notes
 - docs/VALIDATION.md — validation boundaries
 - docs/EARTH_INTELLIGENCE.md — STAC, Copernicus, Planetary Computer, weather and EO orchestration
 - docs/ORBIT_TRAFFIC.md — SGP4/SDP4, passes, closest approach, RTN, sensor access and CZML
-- docs/LIVE_EARTH_V1_2.md — v1.2 near-real-time satellite map layers, WMS/WMTS, hotspots, atmospheric processing and official ISS/Meteosat video\n- docs/RASTER_V1.md — v1.0 actual TIFF/COG pixel decoder, range requests, radiometric calibration, NDVI/change/terrain\n- docs/MISSION_INTELLIGENCE.md — v0.9 EO scene layers/download/pixel math, acquisition correlation, orbital traffic audits and guidance feasibility
+- docs/LIVE_EARTH_V1_2.md — v1.2 near-real-time satellite map layers, WMS/WMTS, hotspots, atmospheric processing and official ISS/Meteosat video
+- docs/RASTER_V1.md — v1.0 actual TIFF/COG pixel decoder, range requests, radiometric calibration, NDVI/change/terrain
+- docs/MISSION_INTELLIGENCE.md — v0.9 EO scene layers/download/pixel math, acquisition correlation, orbital traffic audits and guidance feasibility
 - docs/LAUNCH_TRAJECTORY.md — 3DOF multistage ascent, RK4, J2, aerodynamic forces, guidance, Monte Carlo and satellite screening
 
 ## Canonical source
@@ -47,6 +52,12 @@
 - examples/12-sdk-infrastructure/ — cache and telemetry patterns
 - examples/13-earth-observation/ — STAC, Sentinel-1/2, Landsat, weather windows and cross-provider monitoring
 - examples/14-orbit-traffic/ — SGP4 states, passes, traffic screening, sensor access and 3D scenarios
+- examples/15-launch-trajectory/ — ascent trajectories and guidance
+- examples/16-mission-intelligence/ — mission analysis
+- examples/17-raster/ — GeoTIFF, COG, NDVI and terrain
+- examples/18-live-earth/ — satellite imagery and atmospheric layers
+- examples/19-web-integration/ — web map tiles and caching
+- examples/20-provider-replay/ — offline provider fixtures
 
 ## Important limitations
 OpenLaunch is not flight-qualified software. Use the v0.7 SGP4/SDP4 layer for GP-element tracking rather than the older two-body approximation. Miss distance is not collision probability; covariance is required for probabilistic conjunction analysis. Sensor geometry is not proof of tasking/acquisition. Validate independently for safety-critical use.
