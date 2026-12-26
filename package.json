@@ -136,7 +136,9 @@
     "CHANGELOG.md",
     "docs",
     "examples",
-    "llms.txt"
+    "llms.txt",
+    "AGENTS.md",
+    "SKILL.md"
   ],
   "sideEffects": false,
   "scripts": {
@@ -207,7 +209,7 @@
     "type": "git",
     "url": "git+https://github.com/kobyldav/openlaunch-sdk.git"
   },
-  "homepage": "https://github.com/kobyldav/openlaunch-sdk#readme",
+  "homepage": "https://www.kobylkadavid.cz/openlaunch/",
   "bugs": {
     "url": "https://github.com/kobyldav/openlaunch-sdk/issues"
   }

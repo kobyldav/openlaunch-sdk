@@ -1,0 +1,416 @@
+[
+  {
+    "task": "Find the next rocket launch",
+    "source": "https://www.kobylkadavid.cz/openlaunch/next-launch/",
+    "provider": "Launch Library 2",
+    "typescript": "import { OpenLaunch } from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nconst launch = await space.launches.next();\n\nif (!launch) {\n  console.log(\"No upcoming launch found.\");\n} else {\n  console.log({\n    name: launch.name,\n    net: launch.net.toISOString(),\n    status: launch.status.name,\n    rocket: launch.rocket?.fullName ?? launch.rocket?.name,\n    agency: launch.provider?.name,\n    pad: launch.pad?.name,\n  });\n}"
+  },
+  {
+    "task": "Build a five-launch calendar",
+    "source": "https://www.kobylkadavid.cz/openlaunch/launch-calendar/",
+    "provider": "Launch Library 2",
+    "typescript": "import { OpenLaunch } from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nconst page = await space.launches.upcoming({ limit: 5 });\n\nconsole.log(`Total matching launches: ${page.count}`);\nfor (const launch of page.results) {\n  console.log(launch.net.toISOString(), launch.name, launch.status.name);\n}"
+  },
+  {
+    "task": "Add a countdown and webcast indicator",
+    "source": "https://www.kobylkadavid.cz/openlaunch/launch-countdown/",
+    "provider": "Launch Library 2",
+    "typescript": "import { OpenLaunch } from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nconst launch = await space.launches.next();\n\nif (launch) {\n  const t = space.launches.countdown(launch);\n  console.log(\n    `T${t.isPast ? \"+\" : \"-\"}${t.days}d ${t.hours}h ${t.minutes}m ${t.seconds}s`,\n  );\n  console.log(\"Has webcast:\", space.launches.hasWebcast(launch));\n  console.log(\"Live webcast candidate:\", space.launches.isLive(launch));\n}"
+  },
+  {
+    "task": "Build a recent launch history",
+    "source": "https://www.kobylkadavid.cz/openlaunch/launch-history/",
+    "provider": "Launch Library 2",
+    "typescript": "import { OpenLaunch } from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nconst history = await space.launches.previous({ limit: 10 });\nfor (const launch of history.results) {\n  console.log(launch.net.toISOString(), launch.status.name, launch.name);\n}"
+  },
+  {
+    "task": "Stop a paginated launch query after 25 records",
+    "source": "https://www.kobylkadavid.cz/openlaunch/launch-pagination/",
+    "provider": "Launch Library 2",
+    "typescript": "import { OpenLaunch } from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nfor await (const launch of space.launches.iterate({\n  pageSize: 10,\n  maxItems: 25,\n  ordering: \"net\",\n})) {\n  console.log(launch.id, launch.name);\n}"
+  },
+  {
+    "task": "Create a launch agency directory",
+    "source": "https://www.kobylkadavid.cz/openlaunch/space-agencies/",
+    "provider": "Launch Library 2",
+    "typescript": "import { OpenLaunch } from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nconst page = await space.agencies.list({ limit: 10, ordering: \"name\" });\nconsole.table(\n  page.results.map((agency) => ({\n    id: agency.id,\n    name: agency.name,\n    country: agency.country?.code ?? \"unknown\",\n  })),\n);"
+  },
+  {
+    "task": "Put Kennedy launch pads on a map",
+    "source": "https://www.kobylkadavid.cz/openlaunch/launch-pads/",
+    "provider": "Launch Library 2",
+    "typescript": "import { OpenLaunch } from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nconst page = await space.pads.search(\"Kennedy\", { limit: 10 });\nconsole.table(\n  page.results.map((pad) => ({\n    name: pad.name,\n    location: pad.location,\n    lat: pad.latitude,\n    lon: pad.longitude,\n  })),\n);"
+  },
+  {
+    "task": "Create a circular STAC search area",
+    "source": "https://www.kobylkadavid.cz/openlaunch/stac-area/",
+    "provider": null,
+    "typescript": "import { areaKm2Approx, centerOf, circle } from \"openlaunch-sdk\";\n\nconst rotterdamTerminal = circle([4.1453, 51.9475], 5);\nconsole.log({\n  bbox: rotterdamTerminal.bbox,\n  center: centerOf(rotterdamTerminal),\n  boundingBoxKm2: areaKm2Approx(rotterdamTerminal),\n  geojson: rotterdamTerminal.geometry,\n});"
+  },
+  {
+    "task": "Find Sentinel-2 scenes by cloud cover in TypeScript",
+    "source": "https://www.kobylkadavid.cz/openlaunch/sentinel-2-cloud-cover/",
+    "provider": "Copernicus",
+    "typescript": "import {\n  OpenLaunch,\n  circle,\n  sceneCloudCover,\n  sceneDatetime,\n} from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nconst area = circle([4.1453, 51.9475], 5);\nconst scenes = await space.copernicus.searchSentinel2(\n  area,\n  \"2026-09-01T00:00:00Z\",\n  \"2026-10-11T23:59:59Z\",\n  20,\n  10,\n);\n\nconsole.table(\n  scenes.features.map((item) => ({\n    id: item.id,\n    time: sceneDatetime(item)?.toISOString(),\n    cloud: sceneCloudCover(item),\n  })),\n);"
+  },
+  {
+    "task": "Search Sentinel-1 radar scenes over a port",
+    "source": "https://www.kobylkadavid.cz/openlaunch/sentinel-1-radar/",
+    "provider": "Copernicus",
+    "typescript": "import { OpenLaunch, bbox, sceneDatetime } from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nconst port = bbox(4.0, 51.8, 4.35, 52.05);\nconst scenes = await space.copernicus.searchSentinel1(\n  port,\n  \"2026-10-01T00:00:00Z\",\n  \"2026-10-11T23:59:59Z\",\n  10,\n);\n\nconsole.table(\n  scenes.features.map((item) => ({\n    id: item.id,\n    time: sceneDatetime(item)?.toISOString(),\n    collection: item.collection,\n  })),\n);"
+  },
+  {
+    "task": "Query the Landsat archive with TypeScript",
+    "source": "https://www.kobylkadavid.cz/openlaunch/landsat-history/",
+    "provider": "Planetary Computer",
+    "typescript": "import {\n  OpenLaunch,\n  bbox,\n  sceneCloudCover,\n  sceneDatetime,\n} from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nconst area = bbox(4.0, 51.8, 4.35, 52.05);\nconst history = await space.earth.searchLandsatHistory(\n  area,\n  \"1990-01-01T00:00:00Z\",\n  \"2026-10-11T23:59:59Z\",\n  25,\n);\n\nconsole.table(\n  history.features.map((item) => ({\n    id: item.id,\n    time: sceneDatetime(item)?.toISOString(),\n    cloud: sceneCloudCover(item),\n  })),\n);"
+  },
+  {
+    "task": "Calculate NDVI, NDWI and moisture indices",
+    "source": "https://www.kobylkadavid.cz/openlaunch/spectral-indices/",
+    "provider": null,
+    "typescript": "import { evi, nbr, ndmi, ndvi, ndwi, savi } from \"openlaunch-sdk\";\n\nconst red = 0.18;\nconst green = 0.24;\nconst blue = 0.12;\nconst nir = 0.62;\nconst swir1 = 0.31;\nconst swir2 = 0.2;\n\nconsole.log({\n  ndvi: ndvi(nir, red),\n  ndwi: ndwi(green, nir),\n  ndmi: ndmi(nir, swir1),\n  nbr: nbr(nir, swir2),\n  evi: evi(nir, red, blue),\n  savi: savi(nir, red),\n});"
+  },
+  {
+    "task": "Calculate Sentinel-2 NDVI with a cloud mask",
+    "source": "https://www.kobylkadavid.cz/openlaunch/sentinel-2-ndvi/",
+    "provider": null,
+    "typescript": "import {\n  type RasterGrid,\n  ndviRaster,\n  alignRasterTo,\n  calibrateRasterFromStac,\n  maskRasterBySentinel2Scl,\n  rasterStatistics,\n  type StacAsset,\n} from \"openlaunch-sdk\";\n\n// NETWORK: no. In an application, these RasterGrids come from real decoded TIFF.\nconst red: RasterGrid = {\n  width: 2,\n  height: 2,\n  crs: \"EPSG:4326\",\n  transform: [14, 0.01, 0, 51, 0, -0.01],\n  values: new Float64Array([1500, 2000, 1100, 1200]),\n};\nconst nir: RasterGrid = {\n  ...red,\n  values: new Float64Array([4500, 4000, 900, 1700]),\n};\nconst scl: RasterGrid = { ...red, values: new Float64Array([4, 9, 6, 3]) };\nconst calibration: StacAsset = {\n  href: \"https://example.invalid/mock.tif\",\n  \"raster:bands\": [\n    { scale: 0.0001, offset: 0, nodata: 0, unit: \"reflectance\" },\n  ],\n};\nconst r = calibrateRasterFromStac(red, calibration).grid;\nconst n = calibrateRasterFromStac(nir, calibration).grid;\nconst cleanRed = maskRasterBySentinel2Scl(r, scl).grid;\nconst cleanNir = maskRasterBySentinel2Scl(alignRasterTo(n, r), scl).grid;\nconst result = ndviRaster(cleanRed, cleanNir);\nconsole.log([...result.values], rasterStatistics(result));"
+  },
+  {
+    "task": "Measure NDVI change between two dates",
+    "source": "https://www.kobylkadavid.cz/openlaunch/ndvi-change/",
+    "provider": null,
+    "typescript": "import {\n  type RasterGrid,\n  ndviRaster,\n  rasterDifference,\n  rasterStatistics,\n} from \"openlaunch-sdk\";\n\n// NETWORK: no. Values stand in for already-calibrated, aligned scene pixels.\nconst reference: RasterGrid = {\n  width: 3,\n  height: 1,\n  crs: \"EPSG:4326\",\n  transform: [14, 0.01, 0, 51, 0, -0.01],\n  values: new Float64Array([0.15, 0.2, 0.25]),\n  unit: \"reflectance\",\n};\nconst redBefore: RasterGrid = { ...reference };\nconst nirBefore: RasterGrid = {\n  ...reference,\n  values: new Float64Array([0.4, 0.45, 0.5]),\n};\nconst redAfter: RasterGrid = {\n  ...reference,\n  values: new Float64Array([0.1, 0.2, NaN]),\n};\nconst nirAfter: RasterGrid = {\n  ...reference,\n  values: new Float64Array([0.6, 0.43, 0.55]),\n};\nconst before = ndviRaster(redBefore, nirBefore);\nconst after = ndviRaster(redAfter, nirAfter);\nconst diff = rasterDifference(before, after);\nconsole.log([...diff.grid.values]);\nconsole.log({\n  comparedPixels: diff.comparedPixels,\n  change: rasterStatistics(diff.grid),\n});"
+  },
+  {
+    "task": "Build a terrain mesh from DEM elevations",
+    "source": "https://www.kobylkadavid.cz/openlaunch/dem-terrain-mesh/",
+    "provider": null,
+    "typescript": "import { elevationToLocalMesh, type RasterGrid } from \"openlaunch-sdk\";\n\n// NETWORK: no. EPSG:3857 source and heights in metres are explicitly assumed.\nconst dem: RasterGrid = {\n  width: 3,\n  height: 3,\n  crs: \"EPSG:3857\",\n  transform: [1550000, 30, 0, 6450000, 0, -30],\n  values: new Float64Array([200, 210, 205, 190, NaN, 220, 195, 215, 210]),\n  unit: \"m\",\n  source: \"illustrative-DEM\",\n};\nconst mesh = elevationToLocalMesh(dem, { verticalExaggeration: 1 });\nconsole.log({\n  validVertices: mesh.validVertices,\n  triangleCount: mesh.triangles.length / 3,\n  positions: mesh.positions.length,\n  coordinateSystem: mesh.model,\n});"
+  },
+  {
+    "task": "Build a satellite layer selector",
+    "source": "https://www.kobylkadavid.cz/openlaunch/earth-map-layers/",
+    "provider": null,
+    "typescript": "import { SpaceMapClient } from \"openlaunch-sdk\";\n// Offline: web application builds layer navigation from SDK manifest only.\nconst maps = new SpaceMapClient();\nfor (const category of [\n  \"observations\",\n  \"analyses\",\n  \"terrain-history\",\n  \"live-video\",\n] as const) {\n  console.log(\n    category,\n    maps.layers(category).map((x) => ({\n      id: x.id,\n      name: x.label,\n      origin: x.provider,\n      kind: x.sourceType,\n      temporal: x.temporalMode,\n    })),\n  );\n}\nconsole.log(maps.videoStream(\"iss-earth-live\").watchUrl);"
+  },
+  {
+    "task": "Generate a NASA GIBS imagery timeline",
+    "source": "https://www.kobylkadavid.cz/openlaunch/nasa-gibs-timeline/",
+    "provider": null,
+    "typescript": "import { SpaceMapClient } from \"openlaunch-sdk\";\n// Offline: XYZ URL patterns are generated from official NASA GIBS conventions.\n// A requested day does not confirm a successful satellite acquisition.\nconst frames = new SpaceMapClient().nasaDailyTimeline(\n  \"MODIS_Terra_CorrectedReflectance_TrueColor\",\n  \"2026-10-10\",\n  \"2026-10-14\",\n);\nconsole.log(\n  frames.map((f) => ({\n    day: f.requestedDate,\n    url: f.urlTemplate,\n    verified: f.verifiedAvailable,\n  })),\n);"
+  },
+  {
+    "task": "Size a solar array and eclipse battery",
+    "source": "https://www.kobylkadavid.cz/openlaunch/solar-and-battery/",
+    "provider": null,
+    "typescript": "import {\n  requiredBatteryWh,\n  requiredSolarArea,\n  solarArrayPower,\n} from \"openlaunch-sdk\";\n\nconst flux = 1_361;\nconsole.log(\"2 m² array W:\", solarArrayPower(flux, 2, 0.3, 0, 0.15));\nconsole.log(\"Area for 800 W m²:\", requiredSolarArea(800, flux, 0.3, 1, 0.15));\nconsole.log(\"Battery Wh:\", requiredBatteryWh(600, 0.6, 0.8, 0.95));"
+  },
+  {
+    "task": "Estimate a deep-space radio link margin",
+    "source": "https://www.kobylkadavid.cz/openlaunch/link-margin/",
+    "provider": null,
+    "typescript": "import { antennaGainDb, lightTimeSeconds, linkMarginDb } from \"openlaunch-sdk\";\n\nconst distanceM = 100_000_000_000;\nconst frequencyHz = 8.4e9;\nconst marginDb = linkMarginDb({\n  transmitPowerW: 100,\n  txGainDb: antennaGainDb(1.5, frequencyHz),\n  rxGainDb: antennaGainDb(34, frequencyHz),\n  distanceM,\n  frequencyHz,\n  systemLossesDb: 3,\n  requiredEbN0Db: 3,\n  dataRateBps: 10_000,\n  noiseTemperatureK: 100,\n});\nconsole.log({ marginDb, oneWayLightTimeS: lightTimeSeconds(distanceM) });"
+  },
+  {
+    "task": "Calculate Doppler shift and channel capacity",
+    "source": "https://www.kobylkadavid.cz/openlaunch/doppler-capacity/",
+    "provider": null,
+    "typescript": "import { dbToLinear, dopplerShiftHz, shannonCapacityBps } from \"openlaunch-sdk\";\n\nconsole.log(\"Doppler Hz:\", dopplerShiftHz(8.4e9, 12_000));\nconsole.log(\"Capacity bps:\", shannonCapacityBps(1_000_000, dbToLinear(10)));"
+  },
+  {
+    "task": "Check spacecraft radiative equilibrium",
+    "source": "https://www.kobylkadavid.cz/openlaunch/thermal-balance/",
+    "provider": null,
+    "typescript": "import {\n  absorbedSolarPower,\n  blackbodyRadiativePower,\n  radiativeEquilibriumTemperature,\n  solarFluxAtDistance,\n  PHYSICS,\n} from \"openlaunch-sdk\";\n\nconst flux = solarFluxAtDistance(PHYSICS.astronomicalUnit);\nconst absorbed = absorbedSolarPower(flux, 2, 0.6);\nconst temperatureK = radiativeEquilibriumTemperature(absorbed / 2, 1, 0.85, 1);\nconsole.log({\n  flux,\n  absorbed,\n  temperatureK,\n  radiatedW: blackbodyRadiativePower(2, temperatureK, 0.85),\n});"
+  },
+  {
+    "task": "Compare series, parallel and two-of-three reliability",
+    "source": "https://www.kobylkadavid.cz/openlaunch/reliability/",
+    "provider": null,
+    "typescript": "import {\n  availability,\n  kOfNReliability,\n  parallelReliability,\n  seriesReliability,\n} from \"openlaunch-sdk\";\n\nconsole.log({\n  series: seriesReliability([0.99, 0.98, 0.995]),\n  parallel: parallelReliability([0.95, 0.95]),\n  twoOfThree: kOfNReliability(0.97, 2, 3),\n  availability: availability(10_000, 8),\n});"
+  },
+  {
+    "task": "Balance daily data generation and downlink",
+    "source": "https://www.kobylkadavid.cz/openlaunch/mission-resources/",
+    "provider": null,
+    "typescript": "import {\n  consumablesForMission,\n  dailyDataBudget,\n  downlinkBalance,\n  metabolicHeatW,\n} from \"openlaunch-sdk\";\n\nconst consumables = consumablesForMission(4, 900, {\n  waterRecovery: 0.9,\n  oxygenRecovery: 0.7,\n});\nconst generatedBitsPerDay = dailyDataBudget([\n  { rateBps: 2e6, dutyCycle: 0.1 },\n  { rateBps: 200e3, dutyCycle: 0.5 },\n]);\nconsole.log({\n  consumables,\n  metabolicHeatW: metabolicHeatW(4),\n  generatedBitsPerDay,\n  balance: downlinkBalance(generatedBitsPerDay / 86400, 5e6, 0.15),\n});"
+  },
+  {
+    "task": "Store a short-lived result in memory",
+    "source": "https://www.kobylkadavid.cz/openlaunch/cache-expiration/",
+    "provider": null,
+    "typescript": "import { MemoryCache } from \"openlaunch-sdk\";\n\nconst cache = new MemoryCache(100);\nawait cache.set(\"answer\", { value: 42 }, 60_000);\nconsole.log(await cache.get<{ value: number }>(\"answer\"));\nawait cache.delete(\"answer\");\nconsole.log(\"After delete\", await cache.get(\"answer\"));"
+  },
+  {
+    "task": "Isolate data providers in a shared cache",
+    "source": "https://www.kobylkadavid.cz/openlaunch/cache-namespaces/",
+    "provider": null,
+    "typescript": "import { MemoryCache, PrefixCache } from \"openlaunch-sdk\";\n\nconst shared = new MemoryCache();\nconst launches = new PrefixCache(shared, \"launches:\");\nconst nasa = new PrefixCache(shared, \"nasa:\");\nawait launches.set(\"latest\", \"A\", 60_000);\nawait nasa.set(\"latest\", \"B\", 60_000);\nconsole.log(await launches.get(\"latest\"), await nasa.get(\"latest\"));"
+  },
+  {
+    "task": "Recover a missing entry from a second cache",
+    "source": "https://www.kobylkadavid.cz/openlaunch/tiered-cache/",
+    "provider": null,
+    "typescript": "import { MemoryCache, TieredCache } from \"openlaunch-sdk\";\n\nconst l1 = new MemoryCache(100);\nconst l2 = new MemoryCache(1_000);\nconst cache = new TieredCache([l1, l2]);\nawait cache.set(\"key\", { ok: true }, 60_000);\nl1.delete(\"key\");\nconsole.log(\"Local before\", l1.get(\"key\"));\nconsole.log(\"Combined\", await cache.get(\"key\"));\nconsole.log(\"Local after\", l1.get(\"key\"));"
+  },
+  {
+    "task": "Test cache hits and tile isolation",
+    "source": "https://www.kobylkadavid.cz/openlaunch/tile-cache/",
+    "provider": null,
+    "typescript": "import { SpaceMapClient } from \"openlaunch-sdk\";\nconst jpeg = Uint8Array.from([\n  255, 216, 255, 224, 0, 16, 74, 70, 73, 70, 255, 217,\n]);\nlet calls = 0;\nconst sdk = new SpaceMapClient({\n  webMapTileCache: { maxEntries: 2, ttlMs: 60000, maxTotalBytes: 1024 },\n  fetch: async () => {\n    calls++;\n    return new Response(jpeg.slice(), {\n      headers: { \"content-type\": \"image/jpeg\" },\n    });\n  },\n});\nconst tile = {\n  layer: \"nasa-modis-terra\" as const,\n  date: \"2026-10-17\",\n  z: 5,\n  x: 17,\n  y: 11,\n};\nconst first = await sdk.webMapDailyTileCached(tile);\nfirst.image?.fill(0);\nconst second = await sdk.webMapDailyTileCached(tile);\nif (\n  first.cacheStatus !== \"fetched\" ||\n  second.cacheStatus !== \"hit\" ||\n  second.image?.[0] !== 255 ||\n  calls !== 1\n)\n  throw Error(\"LRU or copy-on-return failed\");\nsdk.clearWebMapTileCache();\nif (sdk.webMapTileCacheStats().entries !== 0)\n  throw Error(\"Cache invalidation failed\");\nconsole.log(\"PASS LRU\", calls, \"network request for two lookups\");"
+  },
+  {
+    "task": "Measure the angle between two 3D vectors",
+    "source": "https://www.kobylkadavid.cz/openlaunch/vector-geometry/",
+    "provider": null,
+    "typescript": "import { angle3, cross3, dot3, normalize3, vec3 } from \"openlaunch-sdk\";\n\nconst a = vec3(1, 2, 3);\nconst b = vec3(-2, 1, 4);\nconsole.log({\n  dot: dot3(a, b),\n  cross: cross3(a, b),\n  unitA: normalize3(a),\n  angleRad: angle3(a, b),\n});"
+  },
+  {
+    "task": "Interpolate a rotation with quaternions",
+    "source": "https://www.kobylkadavid.cz/openlaunch/quaternion-slerp/",
+    "provider": null,
+    "typescript": "import {\n  quatFromAxisAngle,\n  quatIdentity,\n  quatRotateVector,\n  quatSlerp,\n  toRadians,\n} from \"openlaunch-sdk\";\n\nconst target = quatFromAxisAngle([0, 0, 1], toRadians(90));\nconst halfway = quatSlerp(quatIdentity(), target, 0.5);\nconsole.log(quatRotateVector(halfway, [1, 0, 0]));"
+  },
+  {
+    "task": "Simulate a bounded PID step response",
+    "source": "https://www.kobylkadavid.cz/openlaunch/pid-step-response/",
+    "provider": null,
+    "typescript": "import { PIDController } from \"openlaunch-sdk\";\n\nconst pid = new PIDController({\n  kp: 1.2,\n  ki: 0.2,\n  kd: 0.05,\n  outputMin: -10,\n  outputMax: 10,\n});\nlet measurement = 0;\nfor (let i = 0; i < 20; i++) {\n  const command = pid.update(5, measurement, 0.1);\n  measurement += command * 0.05;\n}\nconsole.log(\"Final measurement:\", measurement);"
+  },
+  {
+    "task": "Fuse a position sample with a Kalman filter",
+    "source": "https://www.kobylkadavid.cz/openlaunch/kalman-position/",
+    "provider": null,
+    "typescript": "import { LinearKalmanFilter, type Matrix } from \"openlaunch-sdk\";\n\nconst kf = new LinearKalmanFilter(\n  [0, 1],\n  [\n    [10, 0],\n    [0, 1],\n  ],\n);\nconst dt = 1;\nconst F: Matrix = [\n  [1, dt],\n  [0, 1],\n];\nconst Q: Matrix = [\n  [0.01, 0],\n  [0, 0.01],\n];\nconst H: Matrix = [[1, 0]];\nconst R: Matrix = [[4]];\n\nkf.predict(F, Q);\nconsole.log(kf.update([1.2], H, R));"
+  },
+  {
+    "task": "Compare three sensor filters",
+    "source": "https://www.kobylkadavid.cz/openlaunch/sensor-filters/",
+    "provider": null,
+    "typescript": "import { complementaryFilter, highPass, lowPass } from \"openlaunch-sdk\";\n\nconsole.log({\n  complementary: complementaryFilter(10, 0.2, 10.5, 0.01, 0.98),\n  lowPass: lowPass(10, 12, 0.2),\n  highPass: highPass(0.5, 12, 11, 0.9),\n});"
+  },
+  {
+    "task": "Check a numerical solver against known answers",
+    "source": "https://www.kobylkadavid.cz/openlaunch/numerical-methods/",
+    "provider": null,
+    "typescript": "import {\n  bisection,\n  derivativeCentral,\n  integrateSimpson,\n  newtonRaphson,\n} from \"openlaunch-sdk\";\n\nconst f = (x: number) => x * x - 2;\nconsole.log({\n  sqrt2Bisection: bisection(f, 0, 2),\n  sqrt2Newton: newtonRaphson(f, (x) => 2 * x, 1),\n  integralSin0Pi: integrateSimpson(Math.sin, 0, Math.PI, 200),\n  derivativeCosAt1: derivativeCentral(Math.cos, 1),\n});"
+  },
+  {
+    "task": "Convert WGS84 coordinates to ECEF and back",
+    "source": "https://www.kobylkadavid.cz/openlaunch/wgs84-ecef/",
+    "provider": null,
+    "typescript": "import { ecefToGeodetic, geodeticToEcef } from \"openlaunch-sdk\";\n\nconst site = { latitudeDeg: 28.5721, longitudeDeg: -80.648, altitudeM: 3 };\nconst ecef = geodeticToEcef(site);\nconsole.log({ ecef, roundTrip: ecefToGeodetic(ecef) });"
+  },
+  {
+    "task": "Calculate azimuth and elevation from ECEF",
+    "source": "https://www.kobylkadavid.cz/openlaunch/ecef-look-angles/",
+    "provider": null,
+    "typescript": "import { geodeticToEcef, lookAngles } from \"openlaunch-sdk\";\n\nconst observer = { latitudeDeg: 50, longitudeDeg: 15, altitudeM: 300 };\nconst targetEcef = geodeticToEcef({\n  latitudeDeg: 50.5,\n  longitudeDeg: 16,\n  altitudeM: 400_000,\n});\nconsole.log(lookAngles(observer, targetEcef));"
+  },
+  {
+    "task": "Find a great-circle distance and initial bearing",
+    "source": "https://www.kobylkadavid.cz/openlaunch/great-circle/",
+    "provider": null,
+    "typescript": "import {\n  destinationPoint,\n  haversineDistanceM,\n  initialBearingDeg,\n} from \"openlaunch-sdk\";\n\nconst a = { latitudeDeg: 50.0833, longitudeDeg: 14.4667 };\nconst b = { latitudeDeg: 28.5721, longitudeDeg: -80.648 };\nconsole.log({\n  distanceM: haversineDistanceM(a, b),\n  bearingDeg: initialBearingDeg(a, b),\n});\nconsole.log(destinationPoint(a, 270, 100_000));"
+  },
+  {
+    "task": "Rotate inertial coordinates into the Earth frame",
+    "source": "https://www.kobylkadavid.cz/openlaunch/eci-ecef/",
+    "provider": null,
+    "typescript": "import { ecefToEci, eciToEcef, gmstDegrees, type Vec3 } from \"openlaunch-sdk\";\n\nconst date = new Date(\"2026-09-29T12:00:00Z\");\nconst eci: Vec3 = [7_000_000, 0, 0];\nconst ecef = eciToEcef(eci, date);\nconsole.log({ gmstDeg: gmstDegrees(date), ecef, back: ecefToEci(ecef, date) });"
+  },
+  {
+    "task": "Test Earth occultation and cylindrical eclipse",
+    "source": "https://www.kobylkadavid.cz/openlaunch/earth-shadow/",
+    "provider": null,
+    "typescript": "import {\n  BODIES,\n  hasLineOfSight,\n  inCylindricalEclipse,\n  type Vec3,\n} from \"openlaunch-sdk\";\n\nconst a: Vec3 = [7_000_000, 0, 0];\nconst b: Vec3 = [0, 7_000_000, 0];\nconst sunFromEarth: Vec3 = [149_597_870_700, 0, 0];\nconsole.log({\n  lineOfSight: hasLineOfSight(a, b, BODIES.earth.radius),\n  eclipse: inCylindricalEclipse(\n    [-7_000_000, 0, 0],\n    sunFromEarth,\n    BODIES.earth.radius,\n  ),\n});"
+  },
+  {
+    "task": "Sample a standard atmosphere by altitude",
+    "source": "https://www.kobylkadavid.cz/openlaunch/standard-atmosphere/",
+    "provider": null,
+    "typescript": "import { isa1976 } from \"openlaunch-sdk\";\n\nfor (const altitudeM of [0, 10_000, 20_000, 50_000, 80_000]) {\n  console.log(altitudeM, isa1976(altitudeM));\n}"
+  },
+  {
+    "task": "Convert flight units without losing offsets",
+    "source": "https://www.kobylkadavid.cz/openlaunch/unit-conversion/",
+    "provider": null,
+    "typescript": "import { convert, supportedUnits } from \"openlaunch-sdk\";\n\nconsole.log(\"400 km in nmi:\", convert(400, \"km\", \"nmi\"));\nconsole.log(\"7.8 km/s in mph:\", convert(7.8, \"km/s\", \"mph\"));\nconsole.log(\"20 C in K:\", convert(20, \"C\", \"K\"));\nconsole.log(\"Velocity units:\", supportedUnits(\"velocity\"));"
+  },
+  {
+    "task": "Convert UTC to Julian date and sidereal time",
+    "source": "https://www.kobylkadavid.cz/openlaunch/julian-sidereal-time/",
+    "provider": null,
+    "typescript": "import {\n  fromJulianDate,\n  gmstDegrees,\n  localSiderealDegrees,\n  toJulianDate,\n} from \"openlaunch-sdk\";\n\nconst date = new Date(\"2026-09-29T00:00:00Z\");\nconst jd = toJulianDate(date);\nconsole.log({\n  jd,\n  restored: fromJulianDate(jd).toISOString(),\n  gmstDeg: gmstDegrees(date),\n  lstDeg: localSiderealDegrees(date, 15),\n});"
+  },
+  {
+    "task": "Estimate the spectrum and flux of a Sun-like star",
+    "source": "https://www.kobylkadavid.cz/openlaunch/blackbody-spectrum/",
+    "provider": null,
+    "typescript": "import {\n  apparentMagnitude,\n  blackbodyPeakWavelengthM,\n  fluxFromLuminosity,\n  luminosityFromRadiusTemperature,\n} from \"openlaunch-sdk\";\n\nconst luminosity = luminosityFromRadiusTemperature(6.957e8, 5_772);\nconsole.log({\n  peakWavelengthM: blackbodyPeakWavelengthM(5_772),\n  luminosityW: luminosity,\n  fluxAt1AuLikeDistance: fluxFromLuminosity(luminosity, 149_597_870_700),\n  magnitudeAt10Pc: apparentMagnitude(4.83, 10),\n});"
+  },
+  {
+    "task": "Convert elapsed seconds into a UTC mission clock",
+    "source": "https://www.kobylkadavid.cz/openlaunch/mission-clock/",
+    "provider": null,
+    "typescript": "import {\n  addSeconds,\n  dayOfYear,\n  durationParts,\n  secondsBetween,\n} from \"openlaunch-sdk\";\n\nconst start = new Date(\"2026-01-01T00:00:00Z\");\nconst end = addSeconds(start, 123_456);\nconsole.log({\n  end: end.toISOString(),\n  elapsed: secondsBetween(start, end),\n  parts: durationParts(123_456),\n  dayOfYear: dayOfYear(end),\n});"
+  },
+  {
+    "task": "Work through the ideal rocket equation",
+    "source": "https://www.kobylkadavid.cz/openlaunch/rocket-equation/",
+    "provider": null,
+    "typescript": "import { propellantRequired, rocketEquationDeltaV } from \"openlaunch-sdk\";\n\nconsole.log(\"delta-v m/s:\", rocketEquationDeltaV(50_000, 15_000, 350));\nconsole.log(\"propellant kg:\", propellantRequired(50_000, 4_000, 350));"
+  },
+  {
+    "task": "Account for upper-stage mass in a delta-v budget",
+    "source": "https://www.kobylkadavid.cz/openlaunch/stage-mass/",
+    "provider": null,
+    "typescript": "import { stagedRocketDeltaV, type RocketStage } from \"openlaunch-sdk\";\n\nconst stages: RocketStage[] = [\n  { dryMassKg: 25_000, propellantMassKg: 400_000, specificImpulseS: 300 },\n  { dryMassKg: 5_000, propellantMassKg: 90_000, specificImpulseS: 350 },\n];\nconsole.log(stagedRocketDeltaV(stages, 10_000));"
+  },
+  {
+    "task": "Budget mission reserves per maneuver",
+    "source": "https://www.kobylkadavid.cz/openlaunch/delta-v-reserves/",
+    "provider": null,
+    "typescript": "import { totalDeltaVBudget } from \"openlaunch-sdk\";\n\nconsole.table(\n  totalDeltaVBudget([\n    { name: \"Injection correction\", deltaVMps: 80, reserveFraction: 0.25 },\n    { name: \"Mid-course corrections\", deltaVMps: 120, reserveFraction: 0.5 },\n    { name: \"Orbit insertion\", deltaVMps: 1_400, reserveFraction: 0.1 },\n  ]),\n);"
+  },
+  {
+    "task": "Inspect a simulated two-stage flight",
+    "source": "https://www.kobylkadavid.cz/openlaunch/flight-events/",
+    "provider": null,
+    "typescript": "import type { LaunchModel } from \"openlaunch-sdk\";\n\n/** An illustrative engineering case, NOT Falcon 9 or any real vehicle. */\nconst genericLaunchModel = {\n  liftoff: new Date(\"2019-06-05T12:00:00Z\"),\n  site: {\n    name: \"Generic eastward launch pad\",\n    latitudeDeg: 28.56,\n    longitudeDeg: -80.58,\n    altitudeM: 3,\n  },\n  durationSeconds: 170,\n  stepSeconds: 1,\n  guidance: [\n    { timeSeconds: 0, pitchDeg: 90, headingDeg: 90, throttle: 1 },\n    { timeSeconds: 20, pitchDeg: 85, headingDeg: 90, throttle: 1 },\n    { timeSeconds: 80, pitchDeg: 50, headingDeg: 90, throttle: 1 },\n    { timeSeconds: 170, pitchDeg: 15, headingDeg: 90, throttle: 0.9 },\n  ],\n  vehicle: {\n    name: \"Generic two-stage test vehicle\",\n    payloadMassKg: 100,\n    fairingMassKg: 30,\n    fairingJettisonSeconds: 25,\n    dragCoefficient: 0.25,\n    referenceAreaM2: 2,\n    stages: [\n      {\n        name: \"Booster\",\n        dryMassKg: 1000,\n        propellantMassKg: 5000,\n        thrustSeaLevelN: 300_000,\n        thrustVacuumN: 330_000,\n        ispSeaLevelS: 250,\n        ispVacuumS: 280,\n        coastAfterSeparationSeconds: 3,\n      },\n      {\n        name: \"Upper stage\",\n        dryMassKg: 300,\n        propellantMassKg: 1000,\n        thrustSeaLevelN: 60_000,\n        thrustVacuumN: 65_000,\n        ispSeaLevelS: 280,\n        ispVacuumS: 310,\n      },\n    ],\n  },\n} satisfies LaunchModel;\n\nimport { OpenLaunch } from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nconst simulation = space.trajectory.simulate(genericLaunchModel);\nconsole.log(simulation.events);\nconsole.log({\n  initialMassKg: simulation.initialMassKg,\n  finalMassKg: simulation.finalMassKg,\n  totalSimulatedSeconds: simulation.totalSimulatedSeconds,\n  maxAltitudeKm: simulation.maxAltitudeKm,\n  maxQPa: simulation.maxQPa,\n  samples: simulation.telemetry.length,\n});"
+  },
+  {
+    "task": "Find maximum dynamic pressure in telemetry",
+    "source": "https://www.kobylkadavid.cz/openlaunch/max-q/",
+    "provider": null,
+    "typescript": "import type { LaunchModel } from \"openlaunch-sdk\";\n\n/** An illustrative engineering case, NOT Falcon 9 or any real vehicle. */\nconst genericLaunchModel = {\n  liftoff: new Date(\"2019-06-05T12:00:00Z\"),\n  site: {\n    name: \"Generic eastward launch pad\",\n    latitudeDeg: 28.56,\n    longitudeDeg: -80.58,\n    altitudeM: 3,\n  },\n  durationSeconds: 170,\n  stepSeconds: 1,\n  guidance: [\n    { timeSeconds: 0, pitchDeg: 90, headingDeg: 90, throttle: 1 },\n    { timeSeconds: 20, pitchDeg: 85, headingDeg: 90, throttle: 1 },\n    { timeSeconds: 80, pitchDeg: 50, headingDeg: 90, throttle: 1 },\n    { timeSeconds: 170, pitchDeg: 15, headingDeg: 90, throttle: 0.9 },\n  ],\n  vehicle: {\n    name: \"Generic two-stage test vehicle\",\n    payloadMassKg: 100,\n    fairingMassKg: 30,\n    fairingJettisonSeconds: 25,\n    dragCoefficient: 0.25,\n    referenceAreaM2: 2,\n    stages: [\n      {\n        name: \"Booster\",\n        dryMassKg: 1000,\n        propellantMassKg: 5000,\n        thrustSeaLevelN: 300_000,\n        thrustVacuumN: 330_000,\n        ispSeaLevelS: 250,\n        ispVacuumS: 280,\n        coastAfterSeparationSeconds: 3,\n      },\n      {\n        name: \"Upper stage\",\n        dryMassKg: 300,\n        propellantMassKg: 1000,\n        thrustSeaLevelN: 60_000,\n        thrustVacuumN: 65_000,\n        ispSeaLevelS: 280,\n        ispVacuumS: 310,\n      },\n    ],\n  },\n} satisfies LaunchModel;\n\nimport { OpenLaunch } from \"openlaunch-sdk\";\n\nconst result = new OpenLaunch().trajectory.simulate(genericLaunchModel);\nconst maxQ = result.telemetry.reduce((best, sample) =>\n  sample.dynamicPressurePa > best.dynamicPressurePa ? sample : best,\n);\nconsole.log({\n  maxQTime: maxQ.time.toISOString(),\n  maxQkPa: maxQ.dynamicPressurePa / 1_000,\n  mach: maxQ.mach,\n  altitudeKm: maxQ.altitudeKm,\n  thrustN: maxQ.thrustN,\n  dragN: maxQ.dragN,\n});"
+  },
+  {
+    "task": "Read the latest ISS orbital elements",
+    "source": "https://www.kobylkadavid.cz/openlaunch/iss-elements/",
+    "provider": "CelesTrak",
+    "typescript": "import { OpenLaunch } from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nconst [iss] = await space.celestrak.byCatalogNumber(25544);\nconsole.log(iss?.OBJECT_NAME, iss?.EPOCH, iss?.MEAN_MOTION);"
+  },
+  {
+    "task": "Explore the CelesTrak stations group",
+    "source": "https://www.kobylkadavid.cz/openlaunch/station-catalog/",
+    "provider": "CelesTrak",
+    "typescript": "import { OpenLaunch } from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nconst stations = await space.celestrak.stations();\nconsole.log(\"Station-like objects:\", stations.length);\nconsole.table(\n  stations\n    .slice(0, 5)\n    .map((s) => ({ id: s.NORAD_CAT_ID, name: s.OBJECT_NAME, epoch: s.EPOCH })),\n);"
+  },
+  {
+    "task": "Read and preserve fixed-width TLE records",
+    "source": "https://www.kobylkadavid.cz/openlaunch/tle-text/",
+    "provider": "CelesTrak",
+    "typescript": "import { OpenLaunch } from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nconst tle = await space.celestrak.text({ catnr: 25544 }, \"TLE\");\nconsole.log(tle);"
+  },
+  {
+    "task": "Calculate the current ISS position with SGP4",
+    "source": "https://www.kobylkadavid.cz/openlaunch/iss-position/",
+    "provider": "CelesTrak",
+    "typescript": "import { OpenLaunch } from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nconst satellite = await space.orbit.byCatalogNumber(25544);\n\nif (!satellite) throw new Error(\"Missing ISS record\");\n{\n  const state = satellite.stateAt(new Date());\n  console.log({\n    name: satellite.sourceInfo.name,\n    norad: satellite.sourceInfo.noradCatalogId,\n    elementEpoch: satellite.sourceInfo.epoch,\n    elementAgeHours: state.sourceAgeHours,\n    propagation: state.propagationMethod,\n    latitudeDeg: state.geodetic.latitudeDeg,\n    longitudeDeg: state.geodetic.longitudeDeg,\n    altitudeKm: state.geodetic.heightKm,\n    positionTemeKm: state.positionTemeKm,\n    velocityTemeKmS: state.velocityTemeKmS,\n  });\n}"
+  },
+  {
+    "task": "Draw a satellite ground track",
+    "source": "https://www.kobylkadavid.cz/openlaunch/satellite-ground-track/",
+    "provider": "CelesTrak",
+    "typescript": "import { OpenLaunch } from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nconst satellite = await space.orbit.byCatalogNumber(25544);\n\nif (!satellite) throw new Error(\"Missing ISS record\");\n{\n  const start = new Date();\n  const track = satellite.groundTrack({\n    start,\n    end: new Date(start.getTime() + 100 * 60_000),\n    stepSeconds: 30,\n  });\n\n  console.table(\n    track.slice(0, 20).map((point) => ({\n      time: point.time.toISOString(),\n      lat: point.latitudeDeg,\n      lon: point.longitudeDeg,\n      altitudeKm: point.heightKm,\n    })),\n  );\n}"
+  },
+  {
+    "task": "Read ISS elevation and range rate from Brno",
+    "source": "https://www.kobylkadavid.cz/openlaunch/satellite-look-angles/",
+    "provider": "CelesTrak",
+    "typescript": "import { OpenLaunch } from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nconst satellite = await space.orbit.byCatalogNumber(25544);\n\nif (!satellite) throw new Error(\"Missing ISS record\");\n{\n  const look = space.orbit.lookAngles(\n    satellite,\n    { latitudeDeg: 49.1951, longitudeDeg: 16.6068, heightM: 240 },\n    new Date(),\n  );\n  console.log(look);\n}"
+  },
+  {
+    "task": "Estimate satellite imaging reach",
+    "source": "https://www.kobylkadavid.cz/openlaunch/off-nadir/",
+    "provider": null,
+    "typescript": "import { offNadirGroundReachKm, requiredOffNadirDeg } from \"openlaunch-sdk\";\n\nfor (const angleDeg of [0, 10, 20, 30, 45]) {\n  console.log({\n    altitudeKm: 550,\n    offNadirDeg: angleDeg,\n    groundReachKm: offNadirGroundReachKm(550, angleDeg),\n  });\n}\n\nconsole.log(\n  \"Required angle for 200 km cross-track target:\",\n  requiredOffNadirDeg(550, 200),\n);"
+  },
+  {
+    "task": "Export an ISS orbit to Cesium CZML",
+    "source": "https://www.kobylkadavid.cz/openlaunch/cesium-czml/",
+    "provider": "CelesTrak",
+    "typescript": "import { OpenLaunch, OrbitScenario } from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nconst satellite = await space.orbit.byCatalogNumber(25544);\n\nif (!satellite) throw new Error(\"Missing ISS record\");\n{\n  const start = new Date();\n  const end = new Date(start.getTime() + 3 * 3_600_000);\n  const scenario = new OrbitScenario(start, end).addSatellite(\n    \"iss\",\n    satellite,\n    satellite.sourceInfo.name,\n  );\n\n  const czml = scenario.toCzml(30);\n  console.log(JSON.stringify(czml, null, 2));\n}"
+  },
+  {
+    "task": "Estimate the orbital period at 400 km",
+    "source": "https://www.kobylkadavid.cz/openlaunch/leo-period/",
+    "provider": null,
+    "typescript": "import { leoReference } from \"openlaunch-sdk\";\n\nconsole.table(leoReference(400_000));"
+  },
+  {
+    "task": "Compare circular and escape speeds",
+    "source": "https://www.kobylkadavid.cz/openlaunch/escape-speed/",
+    "provider": null,
+    "typescript": "import { BODIES, circularVelocity, escapeVelocity } from \"openlaunch-sdk\";\n\nconst radius = BODIES.earth.radius + 400_000;\nconsole.log({\n  circularMps: circularVelocity(radius, BODIES.earth.mu),\n  escapeMps: escapeVelocity(radius, BODIES.earth.mu),\n});"
+  },
+  {
+    "task": "Recover orbital elements from a state vector",
+    "source": "https://www.kobylkadavid.cz/openlaunch/state-to-elements/",
+    "provider": null,
+    "typescript": "import {\n  BODIES,\n  orbitalElementsToState,\n  stateToOrbitalElements,\n  type StateVector,\n} from \"openlaunch-sdk\";\n\nconst state: StateVector = {\n  positionM: [7_000_000, 0, 0],\n  velocityMps: [0, 7_500, 1_000],\n};\nconst elements = stateToOrbitalElements(state, BODIES.earth.mu);\nconst reconstructed = orbitalElementsToState(elements, BODIES.earth.mu);\nconsole.log({ elements, reconstructed });"
+  },
+  {
+    "task": "Propagate an orbit forward ten minutes",
+    "source": "https://www.kobylkadavid.cz/openlaunch/two-body-propagation/",
+    "provider": null,
+    "typescript": "import {\n  BODIES,\n  propagateTwoBody,\n  stateToOrbitalElements,\n} from \"openlaunch-sdk\";\n\nconst elements = stateToOrbitalElements(\n  { positionM: [7_000_000, 0, 0], velocityMps: [0, 7_500, 1_000] },\n  BODIES.earth.mu,\n);\nconst afterTenMinutes = propagateTwoBody(elements, 600, BODIES.earth.mu);\nconsole.log(afterTenMinutes);"
+  },
+  {
+    "task": "Calculate a two-burn Hohmann transfer",
+    "source": "https://www.kobylkadavid.cz/openlaunch/hohmann-transfer/",
+    "provider": null,
+    "typescript": "import { BODIES, hohmannTransfer } from \"openlaunch-sdk\";\n\nconst leo = BODIES.earth.radius + 300_000;\nconst high = BODIES.earth.radius + 2_000_000;\nconsole.table(hohmannTransfer(leo, high, BODIES.earth.mu));"
+  },
+  {
+    "task": "Estimate the Earth to Mars transfer window",
+    "source": "https://www.kobylkadavid.cz/openlaunch/earth-mars-transfer/",
+    "provider": null,
+    "typescript": "import { earthMarsHohmann } from \"openlaunch-sdk\";\n\nconsole.table(earthMarsHohmann());"
+  },
+  {
+    "task": "Estimate the cost of changing orbital inclination",
+    "source": "https://www.kobylkadavid.cz/openlaunch/plane-change/",
+    "provider": null,
+    "typescript": "import { planeChangeDeltaV, toRadians } from \"openlaunch-sdk\";\n\nconsole.log(\"Delta-v m/s:\", planeChangeDeltaV(7_700, toRadians(5)));"
+  },
+  {
+    "task": "Convert mean anomaly to true anomaly",
+    "source": "https://www.kobylkadavid.cz/openlaunch/kepler-equation/",
+    "provider": null,
+    "typescript": "import { solveKepler, trueAnomalyFromEccentric } from \"openlaunch-sdk\";\n\nconst eccentricity = 0.2;\nconst meanAnomaly = 1.0;\nconst eccentricAnomaly = solveKepler(meanAnomaly, eccentricity);\nconst trueAnomaly = trueAnomalyFromEccentric(eccentricAnomaly, eccentricity);\nconsole.log({ eccentricAnomaly, trueAnomaly });"
+  },
+  {
+    "task": "Calculate orbital node drift from Earth’s J2",
+    "source": "https://www.kobylkadavid.cz/openlaunch/j2-precession/",
+    "provider": null,
+    "typescript": "import {\n  BODIES,\n  nodalPrecessionJ2,\n  toDegrees,\n  toRadians,\n} from \"openlaunch-sdk\";\n\nconst rateRadPerSecond = nodalPrecessionJ2(\n  BODIES.earth.radius + 700_000,\n  0.001,\n  toRadians(98),\n);\nconsole.log(\"deg/day:\", toDegrees(rateRadPerSecond) * 86_400);"
+  },
+  {
+    "task": "Count near-Earth objects by day",
+    "source": "https://www.kobylkadavid.cz/openlaunch/nasa-neo-feed/",
+    "provider": "NASA",
+    "typescript": "import { OpenLaunch } from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nconst data = await space.nasa.neoFeed(\"2026-09-01\", \"2026-09-03\");\nif (!data || typeof data !== \"object\" || !(\"near_earth_objects\" in data))\n  throw Error(\"Unexpected feed\");\nconst days = data.near_earth_objects;\nif (!days || typeof days !== \"object\") throw Error(\"Missing days\");\nfor (const [day, objects] of Object.entries(days).sort()) {\n  if (Array.isArray(objects)) console.log(day, objects.length);\n}"
+  },
+  {
+    "task": "List solar eruptions with NASA DONKI",
+    "source": "https://www.kobylkadavid.cz/openlaunch/donki-cme/",
+    "provider": "NASA",
+    "typescript": "import { OpenLaunch } from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nconst cmes = await space.nasa.donki(\"CME\", \"2026-09-01\", \"2026-09-10\");\nif (!Array.isArray(cmes)) throw Error(\"Expected an event list\");\nconsole.table(\n  cmes\n    .slice(0, 5)\n    .map(({ activityID, startTime }) => ({ activityID, startTime })),\n);\nconsole.log(\"Events\", cmes.length);"
+  },
+  {
+    "task": "Compare natural and enhanced EPIC imagery",
+    "source": "https://www.kobylkadavid.cz/openlaunch/epic-images/",
+    "provider": "NASA",
+    "typescript": "import { OpenLaunch } from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nconst natural = await space.nasa.epicNatural();\nconst enhanced = await space.nasa.epicEnhanced();\nfor (const batch of [natural, enhanced]) {\n  if (!Array.isArray(batch)) throw Error(\"Expected an image list\");\n  console.log(batch.length, batch[0]?.date, batch[0]?.image);\n}"
+  },
+  {
+    "task": "Predict ISS passes for a city",
+    "source": "https://www.kobylkadavid.cz/openlaunch/iss-passes/",
+    "provider": "CelesTrak",
+    "typescript": "import { OpenLaunch } from \"openlaunch-sdk\";\n\nconst space = new OpenLaunch();\nconst observer = {\n  latitudeDeg: 50.0755,\n  longitudeDeg: 14.4378,\n  heightM: 250,\n};\n\nconst satellite = await space.orbit.byCatalogNumber(25544);\nif (!satellite) throw new Error(\"No ISS elements returned by CelesTrak\");\nconst start = new Date();\n\nconst passes = space.orbit.passes(satellite, observer, {\n  start,\n  end: new Date(start.getTime() + 48 * 3_600_000),\n  minElevationDeg: 10,\n  stepSeconds: 30,\n});\n\nif (!passes.length) console.log(\"No passes above 10° in this window.\");\nfor (const pass of passes) {\n  console.log(\n    pass.aos.toISOString(),\n    pass.tca.toISOString(),\n    pass.los.toISOString(),\n    pass.maxElevationDeg.toFixed(1) + \"°\",\n  );\n}\n"
+  }
+]

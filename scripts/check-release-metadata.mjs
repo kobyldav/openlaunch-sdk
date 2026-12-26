@@ -18,7 +18,7 @@ assert.match(version, /^\d+\.\d+\.\d+$/);
 assert.equal(lock.version, version);
 assert.equal(lock.packages[""].version, version);
 assert.equal(umbrella.repository?.url, repository);
-assert.equal(umbrella.homepage, "https://github.com/kobyldav/openlaunch-sdk#readme");
+assert.equal(umbrella.homepage, "https://www.kobylkadavid.cz/openlaunch/");
 assert.equal(umbrella.bugs?.url, issues);
 const umbrellaReadme = readFileSync(join(root, "README.md"), "utf8");
 assert.ok(!/development builds|not yet published to the npm registry|the main release remains v1\.1/i.test(umbrellaReadme));

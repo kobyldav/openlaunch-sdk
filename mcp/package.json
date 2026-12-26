@@ -1,0 +1,38 @@
+{
+  "name": "@openlaunchsdk/mcp",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test.mjs",
+    "prepack": "npm test"
+  },
+  "dependencies": {
+    "openlaunch-sdk": "1.22.1",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  },
+  "version": "0.1.0",
+  "description": "Local MCP tools for orbital passes, current ISS estimates, NDVI and transfers",
+  "license": "MIT",
+  "bin": {
+    "openlaunch-mcp": "server.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "test.mjs",
+    "LICENSE",
+    "README.md"
+  ],
+  "homepage": "https://www.kobylkadavid.cz/openlaunch/agents/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kobyldav/openlaunch-sdk.git",
+    "directory": "mcp"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

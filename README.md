@@ -1,5 +1,7 @@
 # OpenLaunch SDK
 
+[Interactive applications](https://www.kobylkadavid.cz/openlaunch/studio/) · [Guides](https://www.kobylkadavid.cz/openlaunch/) · [API](https://www.kobylkadavid.cz/openlaunch/api/) · [AI agents and MCP](https://www.kobylkadavid.cz/openlaunch/agents/)
+
 [![npm version](https://img.shields.io/npm/v/openlaunch-sdk?label=npm)](https://www.npmjs.com/package/openlaunch-sdk)
 [![Node.js](https://img.shields.io/node/v/openlaunch-sdk)](https://www.npmjs.com/package/openlaunch-sdk)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
