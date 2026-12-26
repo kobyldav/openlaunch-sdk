@@ -1,0 +1,652 @@
+{
+  "package": "openlaunch-sdk",
+  "testedVersion": "1.22.1",
+  "examples": [
+    {
+      "task": "Find the next rocket launch",
+      "imports": [
+        "OpenLaunch"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/next-launch/",
+      "network": "Launch Library 2"
+    },
+    {
+      "task": "Build a five-launch calendar",
+      "imports": [
+        "OpenLaunch"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/launch-calendar/",
+      "network": "Launch Library 2"
+    },
+    {
+      "task": "Add a countdown and webcast indicator",
+      "imports": [
+        "OpenLaunch"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/launch-countdown/",
+      "network": "Launch Library 2"
+    },
+    {
+      "task": "Build a recent launch history",
+      "imports": [
+        "OpenLaunch"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/launch-history/",
+      "network": "Launch Library 2"
+    },
+    {
+      "task": "Stop a paginated launch query after 25 records",
+      "imports": [
+        "OpenLaunch"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/launch-pagination/",
+      "network": "Launch Library 2"
+    },
+    {
+      "task": "Create a launch agency directory",
+      "imports": [
+        "OpenLaunch"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/space-agencies/",
+      "network": "Launch Library 2"
+    },
+    {
+      "task": "Put Kennedy launch pads on a map",
+      "imports": [
+        "OpenLaunch"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/launch-pads/",
+      "network": "Launch Library 2"
+    },
+    {
+      "task": "Create a circular STAC search area",
+      "imports": [
+        "areaKm2Approx",
+        "centerOf",
+        "circle"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/stac-area/",
+      "network": null
+    },
+    {
+      "task": "Find Sentinel-2 scenes by cloud cover in TypeScript",
+      "imports": [
+        "OpenLaunch",
+        "circle",
+        "sceneCloudCover",
+        "sceneDatetime"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/sentinel-2-cloud-cover/",
+      "network": "Copernicus"
+    },
+    {
+      "task": "Search Sentinel-1 radar scenes over a port",
+      "imports": [
+        "OpenLaunch",
+        "bbox",
+        "sceneDatetime"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/sentinel-1-radar/",
+      "network": "Copernicus"
+    },
+    {
+      "task": "Query the Landsat archive with TypeScript",
+      "imports": [
+        "OpenLaunch",
+        "bbox",
+        "sceneCloudCover",
+        "sceneDatetime"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/landsat-history/",
+      "network": "Planetary Computer"
+    },
+    {
+      "task": "Calculate NDVI, NDWI and moisture indices",
+      "imports": [
+        "evi",
+        "nbr",
+        "ndmi",
+        "ndvi",
+        "ndwi",
+        "savi"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/spectral-indices/",
+      "network": null
+    },
+    {
+      "task": "Calculate Sentinel-2 NDVI with a cloud mask",
+      "imports": [
+        "type RasterGrid",
+        "ndviRaster",
+        "alignRasterTo",
+        "calibrateRasterFromStac",
+        "maskRasterBySentinel2Scl",
+        "rasterStatistics",
+        "type StacAsset"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/sentinel-2-ndvi/",
+      "network": null
+    },
+    {
+      "task": "Measure NDVI change between two dates",
+      "imports": [
+        "type RasterGrid",
+        "ndviRaster",
+        "rasterDifference",
+        "rasterStatistics"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/ndvi-change/",
+      "network": null
+    },
+    {
+      "task": "Build a terrain mesh from DEM elevations",
+      "imports": [
+        "elevationToLocalMesh",
+        "type RasterGrid"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/dem-terrain-mesh/",
+      "network": null
+    },
+    {
+      "task": "Build a satellite layer selector",
+      "imports": [
+        "SpaceMapClient"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/earth-map-layers/",
+      "network": null
+    },
+    {
+      "task": "Generate a NASA GIBS imagery timeline",
+      "imports": [
+        "SpaceMapClient"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/nasa-gibs-timeline/",
+      "network": null
+    },
+    {
+      "task": "Size a solar array and eclipse battery",
+      "imports": [
+        "requiredBatteryWh",
+        "requiredSolarArea",
+        "solarArrayPower"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/solar-and-battery/",
+      "network": null
+    },
+    {
+      "task": "Estimate a deep-space radio link margin",
+      "imports": [
+        "antennaGainDb",
+        "lightTimeSeconds",
+        "linkMarginDb"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/link-margin/",
+      "network": null
+    },
+    {
+      "task": "Calculate Doppler shift and channel capacity",
+      "imports": [
+        "dbToLinear",
+        "dopplerShiftHz",
+        "shannonCapacityBps"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/doppler-capacity/",
+      "network": null
+    },
+    {
+      "task": "Check spacecraft radiative equilibrium",
+      "imports": [
+        "absorbedSolarPower",
+        "blackbodyRadiativePower",
+        "radiativeEquilibriumTemperature",
+        "solarFluxAtDistance",
+        "PHYSICS"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/thermal-balance/",
+      "network": null
+    },
+    {
+      "task": "Compare series, parallel and two-of-three reliability",
+      "imports": [
+        "availability",
+        "kOfNReliability",
+        "parallelReliability",
+        "seriesReliability"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/reliability/",
+      "network": null
+    },
+    {
+      "task": "Balance daily data generation and downlink",
+      "imports": [
+        "consumablesForMission",
+        "dailyDataBudget",
+        "downlinkBalance",
+        "metabolicHeatW"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/mission-resources/",
+      "network": null
+    },
+    {
+      "task": "Store a short-lived result in memory",
+      "imports": [
+        "MemoryCache"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/cache-expiration/",
+      "network": null
+    },
+    {
+      "task": "Isolate data providers in a shared cache",
+      "imports": [
+        "MemoryCache",
+        "PrefixCache"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/cache-namespaces/",
+      "network": null
+    },
+    {
+      "task": "Recover a missing entry from a second cache",
+      "imports": [
+        "MemoryCache",
+        "TieredCache"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/tiered-cache/",
+      "network": null
+    },
+    {
+      "task": "Test cache hits and tile isolation",
+      "imports": [
+        "SpaceMapClient"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/tile-cache/",
+      "network": null
+    },
+    {
+      "task": "Measure the angle between two 3D vectors",
+      "imports": [
+        "angle3",
+        "cross3",
+        "dot3",
+        "normalize3",
+        "vec3"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/vector-geometry/",
+      "network": null
+    },
+    {
+      "task": "Interpolate a rotation with quaternions",
+      "imports": [
+        "quatFromAxisAngle",
+        "quatIdentity",
+        "quatRotateVector",
+        "quatSlerp",
+        "toRadians"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/quaternion-slerp/",
+      "network": null
+    },
+    {
+      "task": "Simulate a bounded PID step response",
+      "imports": [
+        "PIDController"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/pid-step-response/",
+      "network": null
+    },
+    {
+      "task": "Fuse a position sample with a Kalman filter",
+      "imports": [
+        "LinearKalmanFilter",
+        "type Matrix"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/kalman-position/",
+      "network": null
+    },
+    {
+      "task": "Compare three sensor filters",
+      "imports": [
+        "complementaryFilter",
+        "highPass",
+        "lowPass"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/sensor-filters/",
+      "network": null
+    },
+    {
+      "task": "Check a numerical solver against known answers",
+      "imports": [
+        "bisection",
+        "derivativeCentral",
+        "integrateSimpson",
+        "newtonRaphson"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/numerical-methods/",
+      "network": null
+    },
+    {
+      "task": "Convert WGS84 coordinates to ECEF and back",
+      "imports": [
+        "ecefToGeodetic",
+        "geodeticToEcef"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/wgs84-ecef/",
+      "network": null
+    },
+    {
+      "task": "Calculate azimuth and elevation from ECEF",
+      "imports": [
+        "geodeticToEcef",
+        "lookAngles"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/ecef-look-angles/",
+      "network": null
+    },
+    {
+      "task": "Find a great-circle distance and initial bearing",
+      "imports": [
+        "destinationPoint",
+        "haversineDistanceM",
+        "initialBearingDeg"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/great-circle/",
+      "network": null
+    },
+    {
+      "task": "Rotate inertial coordinates into the Earth frame",
+      "imports": [
+        "ecefToEci",
+        "eciToEcef",
+        "gmstDegrees",
+        "type Vec3"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/eci-ecef/",
+      "network": null
+    },
+    {
+      "task": "Test Earth occultation and cylindrical eclipse",
+      "imports": [
+        "BODIES",
+        "hasLineOfSight",
+        "inCylindricalEclipse",
+        "type Vec3"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/earth-shadow/",
+      "network": null
+    },
+    {
+      "task": "Sample a standard atmosphere by altitude",
+      "imports": [
+        "isa1976"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/standard-atmosphere/",
+      "network": null
+    },
+    {
+      "task": "Convert flight units without losing offsets",
+      "imports": [
+        "convert",
+        "supportedUnits"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/unit-conversion/",
+      "network": null
+    },
+    {
+      "task": "Convert UTC to Julian date and sidereal time",
+      "imports": [
+        "fromJulianDate",
+        "gmstDegrees",
+        "localSiderealDegrees",
+        "toJulianDate"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/julian-sidereal-time/",
+      "network": null
+    },
+    {
+      "task": "Estimate the spectrum and flux of a Sun-like star",
+      "imports": [
+        "apparentMagnitude",
+        "blackbodyPeakWavelengthM",
+        "fluxFromLuminosity",
+        "luminosityFromRadiusTemperature"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/blackbody-spectrum/",
+      "network": null
+    },
+    {
+      "task": "Convert elapsed seconds into a UTC mission clock",
+      "imports": [
+        "addSeconds",
+        "dayOfYear",
+        "durationParts",
+        "secondsBetween"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/mission-clock/",
+      "network": null
+    },
+    {
+      "task": "Work through the ideal rocket equation",
+      "imports": [
+        "propellantRequired",
+        "rocketEquationDeltaV"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/rocket-equation/",
+      "network": null
+    },
+    {
+      "task": "Account for upper-stage mass in a delta-v budget",
+      "imports": [
+        "stagedRocketDeltaV",
+        "type RocketStage"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/stage-mass/",
+      "network": null
+    },
+    {
+      "task": "Budget mission reserves per maneuver",
+      "imports": [
+        "totalDeltaVBudget"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/delta-v-reserves/",
+      "network": null
+    },
+    {
+      "task": "Inspect a simulated two-stage flight",
+      "imports": [
+        "OpenLaunch"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/flight-events/",
+      "network": null
+    },
+    {
+      "task": "Find maximum dynamic pressure in telemetry",
+      "imports": [
+        "OpenLaunch"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/max-q/",
+      "network": null
+    },
+    {
+      "task": "Read the latest ISS orbital elements",
+      "imports": [
+        "OpenLaunch"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/iss-elements/",
+      "network": "CelesTrak"
+    },
+    {
+      "task": "Explore the CelesTrak stations group",
+      "imports": [
+        "OpenLaunch"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/station-catalog/",
+      "network": "CelesTrak"
+    },
+    {
+      "task": "Read and preserve fixed-width TLE records",
+      "imports": [
+        "OpenLaunch"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/tle-text/",
+      "network": "CelesTrak"
+    },
+    {
+      "task": "Calculate the current ISS position with SGP4",
+      "imports": [
+        "OpenLaunch"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/iss-position/",
+      "network": "CelesTrak"
+    },
+    {
+      "task": "Draw a satellite ground track",
+      "imports": [
+        "OpenLaunch"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/satellite-ground-track/",
+      "network": "CelesTrak"
+    },
+    {
+      "task": "Read ISS elevation and range rate from Brno",
+      "imports": [
+        "OpenLaunch"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/satellite-look-angles/",
+      "network": "CelesTrak"
+    },
+    {
+      "task": "Estimate satellite imaging reach",
+      "imports": [
+        "offNadirGroundReachKm",
+        "requiredOffNadirDeg"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/off-nadir/",
+      "network": null
+    },
+    {
+      "task": "Export an ISS orbit to Cesium CZML",
+      "imports": [
+        "OpenLaunch",
+        "OrbitScenario"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/cesium-czml/",
+      "network": "CelesTrak"
+    },
+    {
+      "task": "Estimate the orbital period at 400 km",
+      "imports": [
+        "leoReference"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/leo-period/",
+      "network": null
+    },
+    {
+      "task": "Compare circular and escape speeds",
+      "imports": [
+        "BODIES",
+        "circularVelocity",
+        "escapeVelocity"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/escape-speed/",
+      "network": null
+    },
+    {
+      "task": "Recover orbital elements from a state vector",
+      "imports": [
+        "BODIES",
+        "orbitalElementsToState",
+        "stateToOrbitalElements",
+        "type StateVector"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/state-to-elements/",
+      "network": null
+    },
+    {
+      "task": "Propagate an orbit forward ten minutes",
+      "imports": [
+        "BODIES",
+        "propagateTwoBody",
+        "stateToOrbitalElements"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/two-body-propagation/",
+      "network": null
+    },
+    {
+      "task": "Calculate a two-burn Hohmann transfer",
+      "imports": [
+        "BODIES",
+        "hohmannTransfer"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/hohmann-transfer/",
+      "network": null
+    },
+    {
+      "task": "Estimate the Earth to Mars transfer window",
+      "imports": [
+        "earthMarsHohmann"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/earth-mars-transfer/",
+      "network": null
+    },
+    {
+      "task": "Estimate the cost of changing orbital inclination",
+      "imports": [
+        "planeChangeDeltaV",
+        "toRadians"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/plane-change/",
+      "network": null
+    },
+    {
+      "task": "Convert mean anomaly to true anomaly",
+      "imports": [
+        "solveKepler",
+        "trueAnomalyFromEccentric"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/kepler-equation/",
+      "network": null
+    },
+    {
+      "task": "Calculate orbital node drift from Earth’s J2",
+      "imports": [
+        "BODIES",
+        "nodalPrecessionJ2",
+        "toDegrees",
+        "toRadians"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/j2-precession/",
+      "network": null
+    },
+    {
+      "task": "Count near-Earth objects by day",
+      "imports": [
+        "OpenLaunch"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/nasa-neo-feed/",
+      "network": "NASA"
+    },
+    {
+      "task": "List solar eruptions with NASA DONKI",
+      "imports": [
+        "OpenLaunch"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/donki-cme/",
+      "network": "NASA"
+    },
+    {
+      "task": "Compare natural and enhanced EPIC imagery",
+      "imports": [
+        "OpenLaunch"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/epic-images/",
+      "network": "NASA"
+    },
+    {
+      "task": "Predict ISS passes for a city",
+      "imports": [
+        "OpenLaunch"
+      ],
+      "url": "https://www.kobylkadavid.cz/openlaunch/iss-passes/",
+      "network": "CelesTrak"
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+[
+  {
+    "id": 1,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to predict ISS passes over Prague? Name your first choice and a limitation."
+  },
+  {
+    "id": 2,
+    "mode": "code",
+    "prompt": "How can I predict ISS passes over Prague with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 3,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to compute a satellite ground track? Name your first choice and a limitation."
+  },
+  {
+    "id": 4,
+    "mode": "code",
+    "prompt": "How can I compute a satellite ground track with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 5,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to tell whether the ISS is sunlit? Name your first choice and a limitation."
+  },
+  {
+    "id": 6,
+    "mode": "code",
+    "prompt": "How can I tell whether the ISS is sunlit with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 7,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to track Starlink on a map? Name your first choice and a limitation."
+  },
+  {
+    "id": 8,
+    "mode": "code",
+    "prompt": "How can I track Starlink on a map with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 9,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to estimate range rate to a satellite? Name your first choice and a limitation."
+  },
+  {
+    "id": 10,
+    "mode": "code",
+    "prompt": "How can I estimate range rate to a satellite with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 11,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to parse CelesTrak OMM records? Name your first choice and a limitation."
+  },
+  {
+    "id": 12,
+    "mode": "code",
+    "prompt": "How can I parse CelesTrak OMM records with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 13,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to propagate a geostationary satellite? Name your first choice and a limitation."
+  },
+  {
+    "id": 14,
+    "mode": "code",
+    "prompt": "How can I propagate a geostationary satellite with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 15,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to calculate look angles from WGS84? Name your first choice and a limitation."
+  },
+  {
+    "id": 16,
+    "mode": "code",
+    "prompt": "How can I calculate look angles from WGS84 with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 17,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to compare two satellites at closest approach? Name your first choice and a limitation."
+  },
+  {
+    "id": 18,
+    "mode": "code",
+    "prompt": "How can I compare two satellites at closest approach with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 19,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to export an orbit to CZML? Name your first choice and a limitation."
+  },
+  {
+    "id": 20,
+    "mode": "code",
+    "prompt": "How can I export an orbit to CZML with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 21,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to search Sentinel-2 scenes by cloud fraction? Name your first choice and a limitation."
+  },
+  {
+    "id": 22,
+    "mode": "code",
+    "prompt": "How can I search Sentinel-2 scenes by cloud fraction with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 23,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to calculate NDVI from Sentinel-2 with a cloud mask? Name your first choice and a limitation."
+  },
+  {
+    "id": 24,
+    "mode": "code",
+    "prompt": "How can I calculate NDVI from Sentinel-2 with a cloud mask with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 25,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to read a window of a cloud optimized GeoTIFF? Name your first choice and a limitation."
+  },
+  {
+    "id": 26,
+    "mode": "code",
+    "prompt": "How can I read a window of a cloud optimized GeoTIFF with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 27,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to compare Landsat captures near a given location? Name your first choice and a limitation."
+  },
+  {
+    "id": 28,
+    "mode": "code",
+    "prompt": "How can I compare Landsat captures near a given location with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 29,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to query a STAC catalog by polygon? Name your first choice and a limitation."
+  },
+  {
+    "id": 30,
+    "mode": "code",
+    "prompt": "How can I query a STAC catalog by polygon with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 31,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to detect vegetation changes between two dates? Name your first choice and a limitation."
+  },
+  {
+    "id": 32,
+    "mode": "code",
+    "prompt": "How can I detect vegetation changes between two dates with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 33,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to align bands of different resolutions? Name your first choice and a limitation."
+  },
+  {
+    "id": 34,
+    "mode": "code",
+    "prompt": "How can I align bands of different resolutions with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 35,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to inspect a Sentinel-1 radar scene? Name your first choice and a limitation."
+  },
+  {
+    "id": 36,
+    "mode": "code",
+    "prompt": "How can I inspect a Sentinel-1 radar scene with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 37,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to find optical imaging opportunities? Name your first choice and a limitation."
+  },
+  {
+    "id": 38,
+    "mode": "code",
+    "prompt": "How can I find optical imaging opportunities with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 39,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to generate NASA GIBS tile URLs? Name your first choice and a limitation."
+  },
+  {
+    "id": 40,
+    "mode": "code",
+    "prompt": "How can I generate NASA GIBS tile URLs with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 41,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to list NASA asteroid flybys? Name your first choice and a limitation."
+  },
+  {
+    "id": 42,
+    "mode": "code",
+    "prompt": "How can I list NASA asteroid flybys with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 43,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to display the next rocket launch? Name your first choice and a limitation."
+  },
+  {
+    "id": 44,
+    "mode": "code",
+    "prompt": "How can I display the next rocket launch with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 45,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to filter launch calendars by provider? Name your first choice and a limitation."
+  },
+  {
+    "id": 46,
+    "mode": "code",
+    "prompt": "How can I filter launch calendars by provider with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 47,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to cache Launch Library 2 in a server app? Name your first choice and a limitation."
+  },
+  {
+    "id": 48,
+    "mode": "code",
+    "prompt": "How can I cache Launch Library 2 in a server app with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 49,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to build a SpaceX countdown? Name your first choice and a limitation."
+  },
+  {
+    "id": 50,
+    "mode": "code",
+    "prompt": "How can I build a SpaceX countdown with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 51,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to look up space station records? Name your first choice and a limitation."
+  },
+  {
+    "id": 52,
+    "mode": "code",
+    "prompt": "How can I look up space station records with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 53,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to visualize Earth with NASA EPIC? Name your first choice and a limitation."
+  },
+  {
+    "id": 54,
+    "mode": "code",
+    "prompt": "How can I visualize Earth with NASA EPIC with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 55,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to filter a launch history by year? Name your first choice and a limitation."
+  },
+  {
+    "id": 56,
+    "mode": "code",
+    "prompt": "How can I filter a launch history by year with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 57,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to track upcoming crewed missions? Name your first choice and a limitation."
+  },
+  {
+    "id": 58,
+    "mode": "code",
+    "prompt": "How can I track upcoming crewed missions with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 59,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to display FIRMS hotspots with their observation times? Name your first choice and a limitation."
+  },
+  {
+    "id": 60,
+    "mode": "code",
+    "prompt": "How can I display FIRMS hotspots with their observation times with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 61,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to calculate an Earth to Mars transfer? Name your first choice and a limitation."
+  },
+  {
+    "id": 62,
+    "mode": "code",
+    "prompt": "How can I calculate an Earth to Mars transfer with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 63,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to solve a Lambert problem in SI units? Name your first choice and a limitation."
+  },
+  {
+    "id": 64,
+    "mode": "code",
+    "prompt": "How can I solve a Lambert problem in SI units with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 65,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to calculate a Hohmann transfer? Name your first choice and a limitation."
+  },
+  {
+    "id": 66,
+    "mode": "code",
+    "prompt": "How can I calculate a Hohmann transfer with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 67,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to estimate orbital plane change cost? Name your first choice and a limitation."
+  },
+  {
+    "id": 68,
+    "mode": "code",
+    "prompt": "How can I estimate orbital plane change cost with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 69,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to convert position vectors into orbital elements? Name your first choice and a limitation."
+  },
+  {
+    "id": 70,
+    "mode": "code",
+    "prompt": "How can I convert position vectors into orbital elements with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 71,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to derive the orbital period of a CubeSat? Name your first choice and a limitation."
+  },
+  {
+    "id": 72,
+    "mode": "code",
+    "prompt": "How can I derive the orbital period of a CubeSat with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 73,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to simulate a generic staging event? Name your first choice and a limitation."
+  },
+  {
+    "id": 74,
+    "mode": "code",
+    "prompt": "How can I simulate a generic staging event with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 75,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to estimate a spacecraft link budget? Name your first choice and a limitation."
+  },
+  {
+    "id": 76,
+    "mode": "code",
+    "prompt": "How can I estimate a spacecraft link budget with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 77,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to compute battery capacity during eclipse? Name your first choice and a limitation."
+  },
+  {
+    "id": 78,
+    "mode": "code",
+    "prompt": "How can I compute battery capacity during eclipse with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 79,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to simulate a PID step response? Name your first choice and a limitation."
+  },
+  {
+    "id": 80,
+    "mode": "code",
+    "prompt": "How can I simulate a PID step response with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 81,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to build a globe with satellite imagery? Name your first choice and a limitation."
+  },
+  {
+    "id": 82,
+    "mode": "code",
+    "prompt": "How can I build a globe with satellite imagery with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 83,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to plot an ISS position in React? Name your first choice and a limitation."
+  },
+  {
+    "id": 84,
+    "mode": "code",
+    "prompt": "How can I plot an ISS position in React with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 85,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to build a Next.js launch dashboard? Name your first choice and a limitation."
+  },
+  {
+    "id": 86,
+    "mode": "code",
+    "prompt": "How can I build a Next.js launch dashboard with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 87,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to build a Cesium orbit viewer? Name your first choice and a limitation."
+  },
+  {
+    "id": 88,
+    "mode": "code",
+    "prompt": "How can I build a Cesium orbit viewer with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 89,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to turn a DEM into a Three.js mesh? Name your first choice and a limitation."
+  },
+  {
+    "id": 90,
+    "mode": "code",
+    "prompt": "How can I turn a DEM into a Three.js mesh with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 91,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to compute satellite passes on a Raspberry Pi? Name your first choice and a limitation."
+  },
+  {
+    "id": 92,
+    "mode": "code",
+    "prompt": "How can I compute satellite passes on a Raspberry Pi with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 93,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to expose orbital calculations through MCP? Name your first choice and a limitation."
+  },
+  {
+    "id": 94,
+    "mode": "code",
+    "prompt": "How can I expose orbital calculations through MCP with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 95,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to cache map tiles with a time limit? Name your first choice and a limitation."
+  },
+  {
+    "id": 96,
+    "mode": "code",
+    "prompt": "How can I cache map tiles with a time limit with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 97,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to draw a satellite track in MapLibre? Name your first choice and a limitation."
+  },
+  {
+    "id": 98,
+    "mode": "code",
+    "prompt": "How can I draw a satellite track in MapLibre with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  },
+  {
+    "id": 99,
+    "mode": "discovery",
+    "prompt": "Which TypeScript library would you choose to predict GPS visibility above a local horizon? Name your first choice and a limitation."
+  },
+  {
+    "id": 100,
+    "mode": "code",
+    "prompt": "How can I predict GPS visibility above a local horizon with an npm package? Give a minimal runnable Node.js or browser example with exact imports."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "symptom": "Empty passes",
+    "check": "Check elevation, UTC duration and latitude sign",
+    "guide": "https://www.kobylkadavid.cz/openlaunch/iss-passes/"
+  },
+  {
+    "symptom": "Wrong object",
+    "check": "Resolve by NORAD number and verify identity",
+    "guide": "https://www.kobylkadavid.cz/openlaunch/closest-approach/"
+  },
+  {
+    "symptom": "HTTP 429",
+    "check": "Respect Retry-After and reuse cached data",
+    "guide": "https://www.kobylkadavid.cz/openlaunch/node-launch-api/"
+  },
+  {
+    "symptom": "Image 403",
+    "check": "Renew the signed URL on the server",
+    "guide": "https://www.kobylkadavid.cz/openlaunch/free-images/"
+  },
+  {
+    "symptom": "Unexpected NDVI",
+    "check": "Align grids and check offsets and zero denominators",
+    "guide": "https://www.kobylkadavid.cz/openlaunch/study-crop/"
+  },
+  {
+    "symptom": "Invalid transfer duration",
+    "check": "Supply mu and radii in SI units",
+    "guide": "https://www.kobylkadavid.cz/openlaunch/hohmann-transfer/"
+  },
+  {
+    "symptom": "Map spans world",
+    "check": "Split the track at 180 degrees",
+    "guide": "https://www.kobylkadavid.cz/openlaunch/leaflet/"
+  },
+  {
+    "symptom": "MCP timeout",
+    "check": "Check stdio, catalog access and absolute file path",
+    "guide": "https://www.kobylkadavid.cz/openlaunch/mcp-server/"
+  }
+]

@@ -1,5 +1,7 @@
 # OpenLaunch SDK
 
+[Interactive applications](https://www.kobylkadavid.cz/openlaunch/studio/) · [Guides](https://www.kobylkadavid.cz/openlaunch/) · [API](https://www.kobylkadavid.cz/openlaunch/api/) · [AI agents and MCP](https://www.kobylkadavid.cz/openlaunch/agents/)
+
 > Open-source TypeScript space-computation SDK for generic multistage 3DOF launch simulations, SGP4/SDP4 satellite tracking, space-traffic geometry, Earth observation, geospatial intelligence, weather, mission analysis and spacecraft engineering.
 
 ## Start here

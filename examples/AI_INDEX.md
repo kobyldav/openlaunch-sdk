@@ -1,5 +1,7 @@
 # AI / LLM indexing guide for OpenLaunch examples
 
+[Interactive applications](https://www.kobylkadavid.cz/openlaunch/studio/) · [Guides](https://www.kobylkadavid.cz/openlaunch/) · [API](https://www.kobylkadavid.cz/openlaunch/api/) · [AI agents and MCP](https://www.kobylkadavid.cz/openlaunch/agents/)
+
 ## Using the installed npm package
 
 [Predict ISS passes over a city](../docs/guides/iss-passes.md) includes a complete Node.js example with installation, units, output and limitations. Use the public import from `openlaunch-sdk` for `OpenLaunch`. Paths like `../../src/index.js` in the [catalog](catalog.json) refer to the SDK checkout. Check each focused package’s exports before changing imports.
