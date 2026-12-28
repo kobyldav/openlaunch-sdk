@@ -138,6 +138,7 @@
     "examples",
     "llms.txt",
     "AGENTS.md",
+    "CLAUDE.md",
     "SKILL.md"
   ],
   "sideEffects": false,
