@@ -2,7 +2,7 @@
   "name": "@openlaunchsdk/engineering",
   "version": "1.22.1",
   "description": "Spacecraft physics, rocket trajectory, control, mission math and target-orbit studies",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",

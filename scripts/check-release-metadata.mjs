@@ -46,4 +46,18 @@ for (const folder of folders) {
     assert.equal(locked.dependencies?.[dep], range, `lockfile: ${name} => ${dep}`);
   }
 }
+
+
+// Keep the terms for first-party packages aligned without rewriting dependency licenses.
+const licenseField = "SEE LICENSE IN LICENSE";
+for (const dir of ["", ...folders.map(name => "packages/" + name), "mcp"]) {
+  const pkg = read(join(dir, "package.json"));
+  const entry = dir === "mcp" ? read("mcp/package-lock.json").packages[""] : lock.packages[dir];
+  assert.equal(pkg.license, licenseField, pkg.name);
+  assert.equal(entry.license, licenseField, pkg.name);
+  assert.ok(pkg.files.includes("LICENSE"), pkg.name);
+}
+const terms = readFileSync(join(root, "LICENSE"), "utf8");
+assert.ok(terms.includes("OpenLaunch SDK by David Kobylka"));
+assert.equal(readFileSync(join(root, "mcp/LICENSE"), "utf8"), terms);
 console.log(`PASS npm release metadata: umbrella + ${folders.length} workspaces @ ${version}`);

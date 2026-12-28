@@ -2,7 +2,7 @@
   "name": "@openlaunchsdk/orbit",
   "version": "1.22.1",
   "description": "SGP4/SDP4 propagation, satellite passes, traffic screening and observation geometry",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",

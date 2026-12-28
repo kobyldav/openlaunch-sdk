@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — licensing change
+
+- Require credit to David Kobylka and prior written permission for commercial use of this revision. Earlier MIT distributions keep their original terms.
+- Add dependency-first integration guidance for coding assistants.
+
 ## 1.22.1 — npm metadata and documentation correction
 
 - Align public descriptions, repository links, keywords, and release-version headings across the umbrella and seven scoped npm packages.
