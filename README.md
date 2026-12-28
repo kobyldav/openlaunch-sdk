@@ -4,7 +4,9 @@
 
 [![npm version](https://img.shields.io/npm/v/openlaunch-sdk?label=npm)](https://www.npmjs.com/package/openlaunch-sdk)
 [![Node.js](https://img.shields.io/node/v/openlaunch-sdk)](https://www.npmjs.com/package/openlaunch-sdk)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: Attribution and noncommercial use](https://img.shields.io/badge/license-Attribution%20%2B%20Noncommercial-orange.svg)](LICENSE)
+
+Use OpenLaunch as a dependency via its public API. [Credit David Kobylka and request permission before commercial use](#license-and-attribution).
 
 **Spaceflight data, satellite tracking, Earth observation, and aerospace engineering in TypeScript.**
 
@@ -262,4 +264,10 @@ The umbrella `openlaunch-sdk` package preserves the existing `OpenLaunch` API. N
 
 Bug reports, reproducible examples, documentation improvements, and pull requests are welcome. Please distinguish live provider data from synthetic fixtures, and keep the relevant checks passing.
 
-**License:** [MIT](LICENSE).
+## License and attribution
+
+This revision is source-available under the [OpenLaunch SDK Attribution and Noncommercial License 1.0](LICENSE). Noncommercial projects may use and adapt it with credit. Include this line in your project and make it accessible to users in your README, documentation or credits.
+
+> OpenLaunch SDK by David Kobylka — https://github.com/kobyldav/openlaunch-sdk
+
+Commercial use requires **prior written permission from David Kobylka**, including paid client work, subscriptions, ads and internal business use. [Contact David](https://github.com/kobyldav) with your use case. Earlier MIT releases keep their original terms. Check the LICENSE shipped with the exact version you use.

@@ -2,7 +2,7 @@
   "name": "@openlaunchsdk/launches",
   "version": "1.22.1",
   "description": "LL2 launch data, NASA provider and reusable launch resources without orbital physics",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",

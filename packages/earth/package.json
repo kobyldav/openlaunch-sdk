@@ -2,7 +2,7 @@
   "name": "@openlaunchsdk/earth",
   "version": "1.22.1",
   "description": "Lightweight STAC, Copernicus, Planetary Computer, Open-Meteo and geospatial catalog access",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",

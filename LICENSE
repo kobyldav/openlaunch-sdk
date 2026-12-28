@@ -1,21 +1,66 @@
-MIT License
+OpenLaunch SDK Attribution and Noncommercial License 1.0
 
-Copyright (c) 2026 OpenLaunch contributors
+Copyright (c) 2026 David Kobylka and OpenLaunch contributors
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Scope
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+This license covers the OpenLaunch software, examples and documentation
+distributed with it, to the extent David Kobylka has authority to license
+them ("Software"). Third-party materials, dependencies, datasets and
+contributions under separate terms retain their own licenses. Preserve
+their notices and comply with their terms. This license does not withdraw
+permissions previously granted, including for copies released under MIT.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. Noncommercial use
+
+Subject to sections 3 and 4, you may use, run, copy, study, modify and
+redistribute the Software, including as part of your own applications,
+free of charge for noncommercial purposes. You may use AI tools to assist
+with these activities under the same conditions. Your independent
+application code remains yours.
+
+3. Attribution
+
+Keep the copyright notices and this license with copies or substantial
+portions of the Software. Identify modifications when you distribute them.
+Include the following credit in every project using the Software, including
+modified versions and services that run the Software on a server:
+
+OpenLaunch SDK by David Kobylka
+https://github.com/kobyldav/openlaunch-sdk
+
+For private projects, include the credit in the source or project notes.
+For projects made available to others, also make it readily accessible to
+users in the README, documentation, About or Credits screen, or equivalent.
+For a standalone published report or visualization based on the Software,
+include the credit in the work or its accompanying description. Do not
+imply sponsorship or endorsement. Attribution does not permit commercial use.
+
+4. Commercial use
+
+Prior written permission from David Kobylka is required for any use of
+the Software or a modified version for monetary compensation or commercial
+advantage, whether direct or indirect. Examples include sales, paid access,
+subscriptions, advertising-supported products, paid client work, commercial
+hosting, internal use supporting a commercial business, and selling reports
+or other outputs produced using the Software. This applies even when the
+Software is only a dependency and is never distributed to customers.
+
+To request permission, contact David Kobylka via
+https://github.com/kobyldav with the intended use and distribution model.
+Silence does not grant permission. Separate written terms control to the
+extent they expressly differ from this license.
+
+5. Limits and termination
+
+No trademark rights are granted except as needed for accurate attribution.
+No rights are granted beyond those stated here. Nothing in this license
+limits rights that applicable law grants independently. Permission under
+this license ends automatically if you breach its conditions.
+
+6. Disclaimer
+
+To the extent permitted by law, the Software is provided "as is", without
+warranty of any kind, including merchantability, fitness for a particular
+purpose and noninfringement. The authors and copyright holders are not
+liable for claims or damages arising from the Software or its use.

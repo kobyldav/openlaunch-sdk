@@ -2,7 +2,7 @@
   "name": "@openlaunchsdk/math",
   "version": "1.22.1",
   "description": "Independent vectors, matrices, quaternions, numerics, statistics, units and control math",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
