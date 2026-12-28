@@ -266,8 +266,8 @@ Bug reports, reproducible examples, documentation improvements, and pull request
 
 ## License and attribution
 
-This revision is source-available under the [OpenLaunch SDK Attribution and Noncommercial License 1.0](LICENSE). Noncommercial projects may use and adapt it with credit. Include this line in your project and make it accessible to users in your README, documentation or credits.
+This revision is source-available under the [OpenLaunch SDK Attribution and Noncommercial License 1.1](LICENSE). Noncommercial applications may integrate it with credit. Section 2A requires **specific prior written permission** to use protected material from this revision to create a replacement SDK or module, even privately or with AI. This includes handing source files to a coding assistant for a rewrite. AI-assisted integration, review and fixes remain welcome. Include this line in your project and make it accessible to users in your README, documentation or credits.
 
 > OpenLaunch SDK by David Kobylka — https://github.com/kobyldav/openlaunch-sdk
 
-Commercial use requires **prior written permission from David Kobylka**, including paid client work, subscriptions, ads and internal business use. [Contact David](https://github.com/kobyldav) with your use case. Earlier MIT releases keep their original terms. Check the LICENSE shipped with the exact version you use.
+Commercial use requires **prior written permission from David Kobylka**, including paid client work, subscriptions, ads and internal business use. [Contact David](https://github.com/kobyldav) with your use case. Earlier MIT and license 1.0 copies keep their original terms. Check the LICENSE shipped with the exact version you use.

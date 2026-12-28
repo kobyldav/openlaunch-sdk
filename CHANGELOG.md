@@ -2,6 +2,7 @@
 
 ## Unreleased — licensing change
 
+- License 1.1 limits use of protected materials to build substitute SDKs, including through AI. Earlier grants remain intact. Added Claude Code integration guidance.
 - Require credit to David Kobylka and prior written permission for commercial use of this revision. Earlier MIT distributions keep their original terms.
 - Add dependency-first integration guidance for coding assistants.
 

@@ -59,5 +59,10 @@ for (const dir of ["", ...folders.map(name => "packages/" + name), "mcp"]) {
 }
 const terms = readFileSync(join(root, "LICENSE"), "utf8");
 assert.ok(terms.includes("OpenLaunch SDK by David Kobylka"));
+assert.ok(terms.includes("2A. No use of covered material"));
+for (const file of ["CLAUDE.md", "AGENTS.md", "SKILL.md", "llms.txt"]) {
+  assert.ok(umbrella.files.includes(file), file);
+  assert.ok(readFileSync(join(root, file), "utf8").includes("section 2A"), file);
+}
 assert.equal(readFileSync(join(root, "mcp/LICENSE"), "utf8"), terms);
 console.log(`PASS npm release metadata: umbrella + ${folders.length} workspaces @ ${version}`);
